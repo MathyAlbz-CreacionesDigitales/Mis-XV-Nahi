@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis 15 Años Sorpresa - Nahiara Quinteros</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts para tipografía elegante de cuentos de hadas y XV años -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+          colors: {
+            roseSoft: '#fff0f5',
+            roseBlush: '#fce4ec',
+            roseMedium: '#f48fb1',
+            roseDeep: '#c2185b',
+            roseOld: '#b56576',
+            goldSoft: '#d4af37',
+            goldLight: '#f3e5ab',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Estilos personalizados para animaciones, texturas del sobre y destellos mágicos */
+    body {
+      background: linear-gradient(135deg, #fff5f8 0%, #fce4ec 45%, #f8bbd0 100%);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Textura sutil de papel fino */
+    .paper-texture {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 0),
+                        radial-gradient(rgba(194, 24, 91, 0.05) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* Contenedor del sobre en pantalla completa */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #ffe4ee 0%, #f8bbd0 65%, #e598b2 100%);
+      transition: opacity 1s ease-in-out, transform 1s ease-in-out, visibility 1s;
+    }
+
+    #envelope-overlay.opened {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Sobre 3D estilizado */
+    .envelope-wrapper {
+      position: relative;
+      width: min(92vw, 440px);
+      height: min(62vw, 295px);
+      background: linear-gradient(145deg, #fff0f5, #f9d5e2);
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(136, 14, 79, 0.35),
+                  0 0 0 2px rgba(212, 175, 55, 0.45);
+      perspective: 1200px;
+      transition: transform 0.6s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Solapa superior del sobre */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56%;
+      background: linear-gradient(180deg, #f48fb1 0%, #f8bbd0 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      box-shadow: 0 6px 15px rgba(136, 14, 79, 0.18);
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Solapas laterales e inferior del sobre */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #fce4ec 48%, transparent 50%),
+                  linear-gradient(225deg, #fce4ec 48%, transparent 50%);
+      opacity: 0.95;
+    }
+
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(0deg, #f48fb1 0%, #fce4ec 100%);
+      clip-path: polygon(0 100%, 50% 15%, 100% 100%);
+      border-top: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
+    /* Tarjeta asomando dentro del sobre */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 10%;
+      height: 78%;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 14px;
+      transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .envelope-wrapper.open .envelope-letter-peek {
+      transform: translateY(-48%);
+    }
+
+    /* Sello de Lacre Interactivo */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: 84px;
+      height: 84px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #e91e63, #ad1457 70%, #880e4f 100%);
+      box-shadow: 0 8px 20px rgba(136, 14, 79, 0.5),
+                  inset 0 2px 5px rgba(255, 255, 255, 0.45),
+                  inset 0 -3px 6px rgba(60, 0, 30, 0.6),
+                  0 0 0 4px rgba(212, 175, 55, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.4s ease;
+      animation: pulseSeal 2.2s infinite ease-in-out;
+    }
+
+    .wax-seal:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow: 0 12px 26px rgba(173, 20, 87, 0.65),
+                  inset 0 2px 6px rgba(255, 255, 255, 0.6),
+                  0 0 0 5px rgba(212, 175, 55, 0.85);
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    @keyframes pulseSeal {
+      0%, 100% {
+        box-shadow: 0 8px 20px rgba(136, 14, 79, 0.5),
+                    inset 0 2px 5px rgba(255, 255, 255, 0.45),
+                    0 0 0 4px rgba(212, 175, 55, 0.55);
+      }
+      50% {
+        box-shadow: 0 10px 28px rgba(233, 30, 99, 0.75),
+                    inset 0 2px 6px rgba(255, 255, 255, 0.65),
+                    0 0 0 8px rgba(212, 175, 55, 0.3);
+      }
+    }
+
+    /* Partículas / Destellos flotantes */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #f8bbd0 60%, transparent 100%);
+      animation: floatSparkle linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatSparkle {
+      0% {
+        transform: translateY(105vh) scale(0.4);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.85;
+      }
+      80% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Animación suave de aparición de secciones */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease-out, transform 0.9s ease-out;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Efecto brillo dorado en texto */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #b8860b 0%, #e5c158 50%, #aa771c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Animación de mariposa sutil */
+    @keyframes flutter {
+      0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+      50% { transform: translateY(-6px) rotate(4deg) scale(1.04); }
+    }
+    .butterfly-float {
+      animation: flutter 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="paper-texture text-slate-700 antialiased selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Reproductor de YouTube oculto para que solo se escuche la música -->
+  <div class="fixed -top-96 -left-96 w-1 h-1 opacity-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div id="youtube-player"></div>
+  </div>
+
+  <!-- Contenedor de destellos mágicos de fondo -->
+  <div id="sparkles-container" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       PANTALLA 1: SOBRE INTERACTIVO CON SELLO DE LACRE
+  ========================================================= -->
+  <div id="envelope-overlay" role="dialog" aria-modal="true" aria-label="Sobre de invitación interactivo">
+    <p class="font-script text-3xl sm:text-4xl text-pink-900 mb-4 text-center px-4">
+      Tienes una invitación muy especial...
+    </p>
+
+    <div id="envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="Abrir sobre de invitación">
+      <div class="envelope-flap"></div>
+      <div class="envelope-letter-peek">
+        <span class="font-script text-2xl text-pink-800">XV · Nahiara</span>
+        <span class="text-[11px] uppercase tracking-widest text-pink-500 mt-1">Celebración Sorpresa</span>
+      </div>
+      <div class="envelope-pocket"></div>
+
+      <button id="open-seal-btn" type="button" class="wax-seal" aria-label="Romper sello y abrir invitación">
+        <span class="font-script text-xl text-amber-100 leading-none">XV</span>
+        <span class="text-[9px] uppercase tracking-widest text-pink-100 font-semibold mt-0.5">Nahi</span>
+      </button>
+    </div>
+
+    <button id="open-text-btn" type="button"
+      class="mt-6 px-6 py-2.5 rounded-full bg-white/90 hover:bg-white text-pink-800 font-semibold text-xs sm:text-sm uppercase tracking-wider shadow-md border border-pink-300 transition active:scale-95">
+      Toca el sello para abrir
+    </button>
+  </div>
+
+  <!-- =========================================================
+       BOTÓN FLOTANTE DE CONTROL DE MÚSICA
+  ========================================================= -->
+  <div id="music-widget" class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2 max-w-[92vw]">
+    <button id="music-toggle-btn" type="button" aria-label="Controlar música de fondo"
+      class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-pink-300 shadow-lg text-pink-800 hover:bg-pink-50 transition-all active:scale-95">
+      <span id="music-icon" class="relative flex h-3 w-3">
+        <span id="music-ping" class="hidden animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+        <span id="music-dot" class="relative inline-flex rounded-full h-3 w-3 bg-pink-500"></span>
+      </span>
+      <span id="music-label" class="text-xs font-semibold tracking-wide">Reproduciendo música...</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       PANTALLA 2: CONTENIDO PRINCIPAL DE LA TARJETA DE 15 AÑOS
+  ========================================================= -->
+  <main id="main-invitation" class="relative z-10 max-w-2xl mx-auto px-4 py-8 sm:py-12 opacity-0 transition-opacity duration-1000">
+
+    <!-- Tarjeta principal con marco elegante -->
+    <div class="relative bg-white/85 backdrop-blur-md rounded-3xl shadow-2xl border-2 border-amber-300/60 overflow-hidden p-6 sm:p-10 md:p-12">
+
+      <!-- Ilustración de fondo sutil (Silueta estilizada de princesa / castillo de cuento de hadas en marca de agua) -->
+      <div class="pointer-events-none select-none" aria-hidden="true">
+        <!-- Destello radial superior -->
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-pink-200/40 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 -right-16 w-72 h-72 bg-rose-200/40 rounded-full blur-3xl"></div>
+
+        <!-- Silueta elegante de princesa de 15 años con vestido amplio (marca de agua delicada) -->
+        <svg class="absolute bottom-6 left-1/2 -translate-x-1/2 w-72 sm:w-80 h-auto text-pink-300/20" viewBox="0 0 300 360" fill="currentColor">
+          <!-- Tiara -->
+          <path d="M142 36 L146 28 L150 34 L154 28 L158 36 Z" />
+          <!-- Cabeza y moño elegante -->
+          <circle cx="150" cy="24" r="7" />
+          <circle cx="150" cy="46" r="12" />
+          <!-- Cuello y hombros -->
+          <path d="M145 57 L155 57 L158 68 L142 68 Z" />
+          <!-- Corset -->
+          <path d="M134 72 C142 68, 158 68, 166 72 L160 112 L140 112 Z" />
+          <!-- Brazos delicados -->
+          <path d="M134 74 C118 92, 110 115, 102 135 C105 137, 108 135, 115 120 C122 104, 130 90, 136 82 Z" />
+          <path d="M166 74 C182 92, 190 115, 198 135 C195 137, 192 135, 185 120 C178 104, 170 90, 164 82 Z" />
+          <!-- Gran vestido de princesa vaporoso -->
+          <path d="M140 112 C105 130, 55 210, 35 335 C75 345, 115 348, 150 348 C185 348, 225 345, 265 335 C245 210, 195 130, 160 112 Z" />
+          <!-- Pliegues suaves del vestido -->
+          <path d="M150 115 C140 190, 125 270, 115 346" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.6"/>
+          <path d="M150 115 C160 190, 175 270, 185 346" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <!-- Marco interior fino dorado -->
+      <div class="relative z-10 border border-pink-200/90 rounded-2xl p-5 sm:p-8">
+
+        <!-- Adornos florales en esquinas superiores -->
+        <div class="flex justify-between items-start -mt-2 -mx-2 mb-2">
+          <!-- Flor izquierda -->
+          <svg class="w-12 h-12 text-pink-400/70" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M32 12C36 4 46 8 42 18C52 14 56 24 46 28C56 32 52 42 42 38C46 48 36 52 32 42C28 52 18 48 22 38C12 42 8 32 18 28C8 24 12 14 22 18C18 8 28 4 32 12Z"/>
+            <circle cx="32" cy="28" r="5" fill="#f3e5ab"/>
+          </svg>
+          <!-- Mariposa decorativa -->
+          <svg class="w-10 h-10 text-pink-500/75 butterfly-float" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M30 30 C18 12, 4 16, 8 32 C10 40, 22 38, 30 34 C20 42, 12 52, 20 56 C26 58, 30 46, 31 38 L33 38 C34 46, 38 58, 44 56 C52 52, 44 42, 34 34 C42 38, 54 40, 56 32 C60 16, 46 12, 34 30 Z"/>
+          </svg>
+          <!-- Flor derecha -->
+          <svg class="w-12 h-12 text-pink-400/70" viewBox="0 0 64 64" fill="currentColor">
+            <path d="M32 12C36 4 46 8 42 18C52 14 56 24 46 28C56 32 52 42 42 38C46 48 36 52 32 42C28 52 18 48 22 38C12 42 8 32 18 28C8 24 12 14 22 18C18 8 28 4 32 12Z"/>
+            <circle cx="32" cy="28" r="5" fill="#f3e5ab"/>
+          </svg>
+        </div>
+
+        <!-- =====================================================
+             SECCIÓN 1: ENCABEZADO Y TÍTULO PRINCIPAL
+        ===================================================== -->
+        <header class="text-center fade-up">
+          <!-- Corona de Princesa Ilustrada -->
+          <div class="flex justify-center mb-3">
+            <svg class="w-20 h-16 drop-shadow-sm" viewBox="0 0 120 90" fill="none">
+              <defs>
+                <linearGradient id="crownGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f3e5ab" />
+                  <stop offset="50%" stop-color="#d4af37" />
+                  <stop offset="100%" stop-color="#aa771c" />
+                </linearGradient>
+              </defs>
+              <path d="M15 68 L24 28 L44 48 L60 16 L76 48 L96 28 L105 68 Z" fill="url(#crownGold)" stroke="#b8860b" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="15" y="72" width="90" height="8" rx="4" fill="url(#crownGold)" />
+              <!-- Joyas rosadas en la corona -->
+              <circle cx="60" cy="12" r="4.5" fill="#ec407a" />
+              <circle cx="23" cy="24" r="3.5" fill="#f48fb1" />
+              <circle cx="97" cy="24" r="3.5" fill="#f48fb1" />
+              <circle cx="60" cy="54" r="5" fill="#e91e63" />
+              <circle cx="38" cy="58" r="3.5" fill="#f8bbd0" />
+              <circle cx="82" cy="58" r="3.5" fill="#f8bbd0" />
+            </svg>
+          </div>
+
+          <p class="uppercase tracking-[0.28em] text-xs sm:text-sm font-semibold text-pink-600 mb-1">
+            Mis Dulces XV Años
+          </p>
+
+          <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-pink-800 leading-tight my-2 drop-shadow-sm">
+            Nahiara Quinteros
+          </h1>
+
+          <!-- Separador ornamental dorado -->
+          <div class="flex items-center justify-center gap-3 my-4">
+            <span class="h-px w-16 sm:w-24 bg-gradient-to-r from-transparent to-amber-400"></span>
+            <span class="text-amber-500 text-sm">✦ ❀ ✦</span>
+            <span class="h-px w-16 sm:w-24 bg-gradient-to-l from-transparent to-amber-400"></span>
+          </div>
+
+          <!-- Aviso de Fiesta Sorpresa -->
+          <div class="inline-block bg-gradient-to-r from-pink-100 via-rose-100 to-pink-100 border border-pink-300/80 rounded-2xl px-4 py-2.5 shadow-sm mt-1">
+            <p class="text-xs sm:text-sm font-semibold text-pink-900 flex items-center justify-center gap-1.5">
+              <span>🤫✨</span>
+              <span>¡Es una sorpresa! Guardemos el secreto para sorprender a Nahi</span>
+              <span>✨🤫</span>
+            </p>
+          </div>
+        </header>
+
+        <!-- =====================================================
+             SECCIÓN 2: FRASES EMOTIVAS CON ADORNOS DELICADOS
+        ===================================================== -->
+        <section class="my-8 sm:my-10 text-center space-y-6 fade-up">
+          <!-- Primera frase con marco sutil -->
+          <div class="relative bg-roseSoft/75 rounded-2xl p-6 sm:p-7 border border-pink-200/80 shadow-inner">
+            <!-- Comillas decorativas -->
+            <span class="block font-script text-4xl text-pink-400 leading-none -mb-2">“</span>
+            <p class="font-serif italic text-xl sm:text-2xl text-pink-950 leading-relaxed">
+              Hace quince años nació una hermosa niña, enviada por Dios para ser criada y formada como el más grande tesoro.
+            </p>
+            <span class="block font-script text-4xl text-pink-400 leading-none -mt-3 text-right">”</span>
+          </div>
+
+          <!-- Ornamento central de rosas/destellos -->
+          <div class="flex items-center justify-center gap-2 text-pink-400">
+            <span class="h-px w-12 bg-pink-300"></span>
+            <svg class="w-6 h-6 text-pink-500" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="h-px w-12 bg-pink-300"></span>
+          </div>
+
+          <!-- Segunda frase -->
+          <div class="px-2 sm:px-6">
+            <p class="font-serif italic text-lg sm:text-xl text-slate-700 leading-relaxed">
+              “Hay momentos en la vida que imaginamos, soñamos y esperamos. Uno de esos momentos ha llegado...”
+            </p>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SECCIÓN 3: CONTADOR REGRESIVO (DÍAS QUE FALTAN)
+        ===================================================== -->
+        <section class="my-8 sm:my-10 text-center fade-up">
+          <h2 class="font-script text-3xl sm:text-4xl text-pink-800 mb-1">
+            Falta muy poco...
+          </h2>
+          <p class="text-xs uppercase tracking-widest text-pink-600 font-medium mb-5">
+            Cuenta regresiva para el gran día
+          </p>
+
+          <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+            <!-- Días -->
+            <div class="bg-gradient-to-b from-white to-pink-50 rounded-2xl p-3 sm:p-4 border border-amber-300/70 shadow-md">
+              <span id="cd-days" class="block font-serif font-bold text-2xl sm:text-4xl text-pink-800">00</span>
+              <span class="block text-[10px] sm:text-xs uppercase tracking-wider text-pink-600 font-semibold mt-1">Días</span>
+            </div>
+            <!-- Horas -->
+            <div class="bg-gradient-to-b from-white to-pink-50 rounded-2xl p-3 sm:p-4 border border-amber-300/70 shadow-md">
+              <span id="cd-hours" class="block font-serif font-bold text-2xl sm:text-4xl text-pink-800">00</span>
+              <span class="block text-[10px] sm:text-xs uppercase tracking-wider text-pink-600 font-semibold mt-1">Horas</span>
+            </div>
+            <!-- Minutos -->
+            <div class="bg-gradient-to-b from-white to-pink-50 rounded-2xl p-3 sm:p-4 border border-amber-300/70 shadow-md">
+              <span id="cd-minutes" class="block font-serif font-bold text-2xl sm:text-4xl text-pink-800">00</span>
+              <span class="block text-[10px] sm:text-xs uppercase tracking-wider text-pink-600 font-semibold mt-1">Min</span>
+            </div>
+            <!-- Segundos -->
+            <div class="bg-gradient-to-b from-white to-pink-50 rounded-2xl p-3 sm:p-4 border border-amber-300/70 shadow-md">
+              <span id="cd-seconds" class="block font-serif font-bold text-2xl sm:text-4xl text-pink-800">00</span>
+              <span class="block text-[10px] sm:text-xs uppercase tracking-wider text-pink-600 font-semibold mt-1">Seg</span>
+            </div>
+          </div>
+          <p id="countdown-message" class="hidden mt-4 font-serif italic text-lg text-pink-800 font-semibold"></p>
+        </section>
+
+        <!-- Separador ornamental -->
+        <div class="flex items-center justify-center gap-3 my-6">
+          <span class="h-px w-20 bg-gradient-to-r from-transparent to-pink-300"></span>
+          <span class="text-pink-400 text-base">🥂</span>
+          <span class="h-px w-20 bg-gradient-to-l from-transparent to-pink-300"></span>
+        </div>
+
+        <!-- =====================================================
+             SECCIÓN 4: DETALLES DE LA CELEBRACIÓN Y UBICACIÓN
+        ===================================================== -->
+        <section class="my-8 text-center fade-up">
+          <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-pink-100/80 text-pink-800 text-xs font-semibold uppercase tracking-widest mb-3">
+            <span>🥂 Un pequeño brindis 🥂</span>
+          </div>
+
+          <h2 class="font-script text-3xl sm:text-4xl text-pink-800 mb-6">
+            ¿Cuándo y Dónde?
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+            <!-- Tarjeta Fecha y Hora -->
+            <div class="bg-white/90 rounded-2xl p-5 border border-pink-200 shadow-sm flex flex-col items-center justify-center">
+              <div class="w-11 h-11 rounded-full bg-pink-100 text-pink-700 flex items-center justify-center mb-3">
+                <!-- Icono Calendario -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-pink-900">Día y Horario</h3>
+              <p class="text-sm font-semibold text-slate-800 mt-1">Sábado 26 de Diciembre, 2026</p>
+              <p class="text-sm text-pink-700 font-medium mt-0.5">De 13:00 a 19:00 hs</p>
+            </div>
+
+            <!-- Tarjeta Lugar -->
+            <div class="bg-white/90 rounded-2xl p-5 border border-pink-200 shadow-sm flex flex-col items-center justify-center">
+              <div class="w-11 h-11 rounded-full bg-pink-100 text-pink-700 flex items-center justify-center mb-3">
+                <!-- Icono Ubicación -->
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path d="M12 21s-7-6.2-7-11.5a7 7 0 1 1 14 0C19 14.8 12 21 12 21z" />
+                  <circle cx="12" cy="9.5" r="2.5" />
+                </svg>
+              </div>
+              <h3 class="font-serif font-bold text-lg text-pink-900">Lugar</h3>
+              <p class="text-sm font-semibold text-slate-800 mt-1">Pileta de Ulises y Jonas</p>
+              <p class="text-sm text-slate-600 mt-0.5">Calle Corrientes al final</p>
+            </div>
+          </div>
+
+          <!-- Botón de Google Maps -->
+          <div class="mt-7">
+            <a href="https://maps.app.goo.gl/8wai8C4kSov6bzLV8?g_st=ic"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-600 via-rose-500 to-pink-600 hover:from-pink-700 hover:to-rose-600 text-white font-semibold text-sm shadow-lg shadow-pink-300/60 transition-all transform hover:-translate-y-0.5 active:scale-95">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Cómo llegar (Ver en Google Maps)</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             SECCIÓN 5: RECORDATORIO FINAL DE SECRETO Y DESPEDIDA
+        ===================================================== -->
+        <footer class="mt-10 pt-6 border-t border-pink-200/80 text-center fade-up">
+          <div class="bg-amber-50/80 border border-amber-200/90 rounded-2xl p-4 mb-5">
+            <p class="font-serif italic text-base sm:text-lg text-pink-900">
+              “Recuerda guardar muy bien el secreto... ¡Hagamos que este día sea inolvidable para Nahi!”
+            </p>
+          </div>
+
+          <p class="font-script text-3xl text-pink-700">
+            ¡Te esperamos para brindar juntos!
+          </p>
+          <p class="text-xs text-pink-500/80 mt-2 tracking-wider uppercase">
+            26 · 12 · 2026
+          </p>
+        </footer>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       JAVASCRIPT: YOUTUBE API, SOBRE INTERACTIVO Y CONTADOR
+  ========================================================= -->
+  <script>
+    // 1. GENERADOR DE DESTELLOS MÁGICOS EN EL FONDO
+    (function createSparkles() {
+      const container = document.getElementById('sparkles-container');
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const spark = document.createElement('div');
+        spark.className = 'sparkle';
+        const size = Math.random() * 6 + 3;
+        spark.style.width = `${size}px`;
+        spark.style.height = `${size}px`;
+        spark.style.left = `${Math.random() * 100}vw`;
+        spark.style.animationDuration = `${Math.random() * 8 + 7}s`;
+        spark.style.animationDelay = `${Math.random() * 6}s`;
+        container.appendChild(spark);
+      }
+    })();
+
+    // 2. INTEGRACIÓN DE YOUTUBE IFRAME API PARA LA MÚSICA (ID: vwp1yxtcD7I)
+    let player;
+    let isPlaying = false;
+    let playerReady = false;
+    let pendingPlay = true;
+
+    const YOUTUBE_VIDEO_ID = 'vwp1yxtcD7I';
+
+    // Cargar script oficial de YouTube IFrame API
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    const firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    function onYouTubeIframeAPIReady() {
+      try {
+        const playerVars = {
+          autoplay: 1,
+          enablejsapi: 1,
+          loop: 1,
+          playlist: YOUTUBE_VIDEO_ID,
+          controls: 0,
+          rel: 0,
+          playsinline: 1
+        };
+
+        if (window.location.origin && window.location.origin !== 'null') {
+          playerVars.origin = window.location.origin;
+        }
+
+        player = new YT.Player('youtube-player', {
+          width: '1',
+          height: '1',
+          videoId: YOUTUBE_VIDEO_ID,
+          playerVars: playerVars,
+          events: {
+            onReady: onPlayerReady,
+            onStateChange: onPlayerStateChange,
+            onError: onPlayerError
+          }
+        });
+      } catch (err) {
+        updateMusicUI('needs_tap');
+      }
+    }
+
+    function attemptAutoplay() {
+      if (!playerReady || !player || typeof player.playVideo !== 'function') return;
+      try {
+        if (typeof player.unMute === 'function') player.unMute();
+        if (typeof player.setVolume === 'function') player.setVolume(90);
+        player.playVideo();
+      } catch (_) {}
+    }
+
+    function onPlayerReady(event) {
+      playerReady = true;
+      updateMusicUI('loading');
+      attemptAutoplay();
+
+      // Reintentos breves al cargar para aprovechar permisos de autoplay si existen
+      setTimeout(() => {
+        if (!isPlaying) attemptAutoplay();
+      }, 600);
+      setTimeout(() => {
+        if (!isPlaying) attemptAutoplay();
+      }, 1500);
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        isPlaying = true;
+        pendingPlay = false;
+        updateMusicUI('playing');
+      } else if (event.data === YT.PlayerState.PAUSED) {
+        isPlaying = false;
+        updateMusicUI('paused');
+      } else if (event.data === YT.PlayerState.ENDED) {
+        isPlaying = false;
+        updateMusicUI('paused');
+      } else if (event.data === YT.PlayerState.CUED) {
+        if (pendingPlay) {
+          startMusic();
+        }
+      }
+    }
+
+    function onPlayerError() {
+      isPlaying = false;
+      updateMusicUI('needs_tap');
+    }
+
+    function startMusic() {
+      if (playerReady && player && typeof player.playVideo === 'function') {
+        try {
+          if (typeof player.unMute === 'function') player.unMute();
+          if (typeof player.setVolume === 'function') player.setVolume(90);
+          player.playVideo();
+          updateMusicUI('playing');
+        } catch (err) {
+          updateMusicUI('needs_tap');
+        }
+      } else {
+        pendingPlay = true;
+        updateMusicUI('loading');
+      }
+    }
+
+    function toggleMusic() {
+      if (!playerReady || !player) {
+        pendingPlay = true;
+        updateMusicUI('loading');
+        return;
+      }
+
+      if (isPlaying) {
+        try {
+          player.pauseVideo();
+          isPlaying = false;
+          updateMusicUI('paused');
+        } catch (_) {}
+      } else {
+        startMusic();
+      }
+    }
+
+    function updateMusicUI(status) {
+      const label = document.getElementById('music-label');
+      const ping = document.getElementById('music-ping');
+      const dot = document.getElementById('music-dot');
+
+      if (!label || !ping || !dot) return;
+
+      if (status === 'playing') {
+        label.textContent = 'Reproduciendo música...';
+        ping.classList.remove('hidden');
+        dot.className = 'relative inline-flex rounded-full h-3 w-3 bg-pink-600';
+      } else if (status === 'paused') {
+        label.textContent = 'Música pausada · Toca para sonar';
+        ping.classList.add('hidden');
+        dot.className = 'relative inline-flex rounded-full h-3 w-3 bg-pink-400';
+      } else if (status === 'loading') {
+        label.textContent = 'Reproduciendo música...';
+        ping.classList.remove('hidden');
+        dot.className = 'relative inline-flex rounded-full h-3 w-3 bg-pink-500';
+      } else {
+        label.textContent = 'Toca para activar sonido';
+        ping.classList.add('hidden');
+        dot.className = 'relative inline-flex rounded-full h-3 w-3 bg-rose-500';
+      }
+    }
+
+    document.getElementById('music-toggle-btn')?.addEventListener('click', toggleMusic);
+
+    // Si el navegador bloquea el sonido antes del primer toque, arranca automáticamente al primer clic/toque en la página
+    function unlockAudioOnFirstInteraction() {
+      if (!isPlaying) {
+        startMusic();
+      }
+    }
+    window.addEventListener('pointerdown', unlockAudioOnFirstInteraction, { once: true, passive: true });
+    window.addEventListener('touchstart', unlockAudioOnFirstInteraction, { once: true, passive: true });
+
+    // 3. LÓGICA DE APERTURA DEL SOBRE INTERACTIVO
+    const envelopeOverlay = document.getElementById('envelope-overlay');
+    const envelopeEl = document.getElementById('envelope');
+    const openSealBtn = document.getElementById('open-seal-btn');
+    const openTextBtn = document.getElementById('open-text-btn');
+    const mainInvitation = document.getElementById('main-invitation');
+    let envelopeOpened = false;
+
+    function openInvitation() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+
+      // Iniciar la música inmediatamente en respuesta al clic/toque del usuario
+      startMusic();
+
+      // Animar apertura de solapa y subida de carta
+      envelopeEl?.classList.add('open');
+
+      // Desvanecer pantalla del sobre y mostrar tarjeta principal
+      setTimeout(() => {
+        envelopeOverlay?.classList.add('opened');
+        mainInvitation?.classList.remove('opacity-0');
+        triggerScrollAnimations();
+      }, 750);
+    }
+
+    openSealBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openInvitation();
+    });
+
+    openTextBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openInvitation();
+    });
+
+    envelopeEl?.addEventListener('click', openInvitation);
+    envelopeEl?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openInvitation();
+      }
+    });
+
+    // También activar sonido si el usuario toca en cualquier parte del sobre inicial
+    envelopeOverlay?.addEventListener('touchstart', () => {
+      if (!isPlaying) startMusic();
+    }, { once: true, passive: true });
+
+    // 4. CONTADOR REGRESIVO HASTA SÁBADO 26 DE DICIEMBRE DE 2026 - 13:00 HS (ARGENTINA UTC-3)
+    const targetDate = new Date('2026-12-26T13:00:00-03:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
+      const msgEl = document.getElementById('countdown-message');
+
+      if (distance <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        secondsEl.textContent = '00';
+        msgEl.textContent = '¡Hoy es el gran día de Nahi! 🥂✨';
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.textContent = String(days).padStart(2, '0');
+      hoursEl.textContent = String(hours).padStart(2, '0');
+      minutesEl.textContent = String(minutes).padStart(2, '0');
+      secondsEl.textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 5. ANIMACIÓN DE APARICIÓN AL HACER SCROLL
+    function triggerScrollAnimations() {
+      const elements = document.querySelectorAll('.fade-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      elements.forEach((el) => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
