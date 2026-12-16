@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>15 Años — Nahiara Quinteros (Brindis Sorpresa)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose-deep: #8b1e4b;
+      --rose-main: #c93b76;
+      --rose-bright: #eb639b;
+      --rose-soft: #f7b2cf;
+      --rose-blush: #fde7f0;
+      --rose-cream: #fff7fa;
+      --gold-accent: #c59b43;
+      --gold-light: #f3dfad;
+      --text-dark: #3b1526;
+      --text-muted: #6f3e54;
+      --white: #ffffff;
+      --shadow-soft: 0 18px 45px rgba(139, 30, 75, 0.14);
+      --shadow-card: 0 24px 60px rgba(92, 16, 48, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 214, 232, 0.9) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(247, 178, 207, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(253, 231, 240, 0.95) 0%, transparent 55%),
+        linear-gradient(160deg, #fff5f9 0%, #fce3ee 52%, #f8d2e3 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo decorativo en tonos rosa */
+    .bg-petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(28px);
+      opacity: 0.45;
+      animation: floatOrb 9s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 240px;
+      height: 240px;
+      background: #ff9bc4;
+      top: -50px;
+      left: -60px;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #f472aa;
+      bottom: 8%;
+      right: -80px;
+      animation-delay: -3s;
+    }
+
+    .orb-3 {
+      width: 190px;
+      height: 190px;
+      background: #ffcce1;
+      top: 45%;
+      left: 6%;
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-18px) scale(1.04); }
+    }
+
+    /* Confeti al abrir */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+      display: none;
+    }
+
+    /* Botón flotante de música */
+    .music-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--rose-main), var(--rose-deep));
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(139, 30, 75, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .music-fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(139, 30, 75, 0.4);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .eq-bars span {
+      width: 3px;
+      height: 5px;
+      background: var(--gold-light);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .music-fab.playing .eq-bars span:nth-child(1) {
+      animation: eqBounce 0.7s ease-in-out infinite;
+    }
+    .music-fab.playing .eq-bars span:nth-child(2) {
+      animation: eqBounce 0.7s ease-in-out 0.2s infinite;
+    }
+    .music-fab.playing .eq-bars span:nth-child(3) {
+      animation: eqBounce 0.7s ease-in-out 0.4s infinite;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* SOBRE SECRETO INICIAL */
+    .envelope-overlay {
+      position: relative;
+      z-index: 20;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      text-align: center;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .envelope-overlay.hidden-envelope {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+    }
+
+    .secret-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(201, 59, 118, 0.28);
+      color: var(--rose-deep);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(139, 30, 75, 0.08);
+    }
+
+    .envelope-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 3.1rem);
